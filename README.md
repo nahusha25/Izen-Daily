@@ -1,4 +1,4 @@
-### Daily Tracker
+### Izensphere Daily
 
 Employee to Employer Daily Work Tracker
 

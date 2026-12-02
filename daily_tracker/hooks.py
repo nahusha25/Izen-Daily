@@ -1,9 +1,13 @@
 app_name = "daily_tracker"
-app_title = "Daily Tracker"
-app_publisher = "Nahusha R"
+app_title = "Izensphere Daily"
+app_publisher = "Izensphere"
 app_description = "Employee to Employer Daily Work Tracker"
 app_email = "izensphere171@gmail.com"
 app_license = "mit"
+
+website_route_rules = [
+	{"from_route": "/daily-tracker/<path:app_path>", "to_route": "daily-tracker"},
+]
 
 # Apps
 # ------------------
@@ -15,7 +19,7 @@ app_license = "mit"
 # 	{
 # 		"name": "daily_tracker",
 # 		"logo": "/assets/daily_tracker/logo.png",
-# 		"title": "Daily Tracker",
+# 		"title": "Izensphere Daily",
 # 		"route": "/daily_tracker",
 # 		"has_permission": "daily_tracker.api.permission.has_app_permission"
 # 	}

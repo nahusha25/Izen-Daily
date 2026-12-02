@@ -1,0 +1,104 @@
+{
+ "doctype": "DocType",
+ "name": "Daily Status Log",
+ "module": "Daily Tracker",
+ "engine": "InnoDB",
+ "autoname": "format:DSL-{member}-{log_date}",
+ "field_order": [
+  "member",
+  "member_name",
+  "log_date",
+  "work_items",
+  "blockers",
+  "next_day_plan",
+  "attachment",
+  "review_status",
+  "employer_remarks",
+  "reviewed_by",
+  "reviewed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "member",
+   "label": "Member",
+   "fieldtype": "Link",
+   "options": "Tracker Member",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "member_name",
+   "label": "Member Name",
+   "fieldtype": "Data",
+   "fetch_from": "member.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "log_date",
+   "label": "Log Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "work_items",
+   "label": "Work Items",
+   "fieldtype": "Table",
+   "options": "Daily Status Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "blockers",
+   "label": "Blockers",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "next_day_plan",
+   "label": "Next Day Plan",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "attachment",
+   "label": "Attachment",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "review_status",
+   "label": "Review Status",
+   "fieldtype": "Select",
+   "options": "Pending\nReviewed\nNeeds Clarification",
+   "default": "Pending",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employer_remarks",
+   "label": "Employer Remarks",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "label": "Reviewed On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

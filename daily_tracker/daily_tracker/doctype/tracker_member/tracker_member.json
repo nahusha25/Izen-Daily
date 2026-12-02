@@ -1,0 +1,76 @@
+{
+ "doctype": "DocType",
+ "name": "Tracker Member",
+ "module": "Daily Tracker",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "title_field": "full_name",
+ "field_order": [
+  "user",
+  "full_name",
+  "tracker_role",
+  "department",
+  "designation",
+  "is_active",
+  "tracker_created_user"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "label": "User",
+   "fieldtype": "Link",
+   "options": "User",
+   "unique": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "full_name",
+   "label": "Full Name",
+   "fieldtype": "Data",
+   "fetch_from": "user.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tracker_role",
+   "label": "Tracker Role",
+   "fieldtype": "Select",
+   "options": "Employee\nEmployer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "label": "Department",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "designation",
+   "label": "Designation",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "is_active",
+   "label": "Is Active",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "tracker_created_user",
+   "label": "User Created by Tracker",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "read_only": 1,
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

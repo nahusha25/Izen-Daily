@@ -1,0 +1,38 @@
+{
+ "doctype": "DocType",
+ "name": "Daily Status Item",
+ "module": "Daily Tracker",
+ "engine": "InnoDB",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "task_title",
+  "status",
+  "details"
+ ],
+ "fields": [
+  {
+   "fieldname": "task_title",
+   "label": "Task Title",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Completed\nIn Progress\nBlocked",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "details",
+   "label": "Details",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
